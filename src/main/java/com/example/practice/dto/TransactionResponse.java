@@ -31,7 +31,7 @@ public class TransactionResponse {
     //       return response;
     //   }
 
-    public static TransactionResponse creatTransactionResponse(Transaction transaction){
+    public static TransactionResponse createTransactionResponse(Transaction transaction){
         TransactionResponse response = new TransactionResponse();
         response.id = transaction.getId();
         response.referenceNumber = transaction.getreferenceNumber();
@@ -46,5 +46,53 @@ public class TransactionResponse {
 
     // TODO: Add getters for all fields (no setters needed for a response DTO,
     //       but you may add setters if your from() method needs them)
-    
+    public Long getId() {
+        return id;
+    }
+    public void setId(Long id) {
+        this.id = id;
+    }
+    public String getReferenceNumber() {
+        return referenceNumber;
+    }
+    public void setReferenceNumber(String referenceNumber) {
+        this.referenceNumber = referenceNumber;
+    }
+    public String getSenderName() {
+        return senderName;
+    }
+    public void setSenderName(String senderName) {
+        this.senderName = senderName;
+    }
+    public String getReceiverName() {
+        return receiverName;
+    }
+    public void setReceiverName(String receiverName) {
+        this.receiverName = receiverName;
+    }
+    public BigDecimal getAmount() {
+        return amount;
+    }
+    public void setAmount(BigDecimal amount) {
+        this.amount = amount;
+    }
+    public String getCurrency() {
+        return currency;
+    }
+    public void setCurrency(String currency) {
+        this.currency = currency;
+    }
+    public TransactionStatus getStatus() {
+        return status;
+    }
+    public void setStatus( TransactionStatus status) {
+        this.status = status;
+    }
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
 }

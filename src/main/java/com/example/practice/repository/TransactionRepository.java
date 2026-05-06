@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import com.example.practice.entity.Transaction;
+import com.example.practice.entity.TransactionStatus;
 
 // TODO: Add the following imports:
 //   - com.example.practice.entity.Transaction
@@ -26,26 +27,28 @@ public interface TransactionRepository extends JpaRepository<Transaction, Long>{
     //       with the given referenceNumber exists.
     //   Return type: boolean
     //   Method name hint: existsBy...
-    public boolean existsByReferenceNumber();
+    public boolean existsByReferenceNumber(String referenceNumber);
 
 
     // TODO: Write a derived query method that finds a transaction by referenceNumber.
     //   Return type: Optional<Transaction>
     //   Method name hint: findBy...
-    public Optional<Transaction> findByReferenceNumber();
+    public Optional<Transaction> findByReferenceNumber(String referenceNumber);
 
     // TODO: Write a derived query method that finds all transactions with a given status.
     //   Return type: List<Transaction>
     //   Method name hint: findBy...
-    public List<Transaction> findByStatus();
+    public List<Transaction> findByStatus(TransactionStatus status);
 
     // TODO: Write a derived query method that finds all transactions with a given currency.
     //   Return type: List<Transaction>. 
     //   Method name hint: findBy...
-    public List<Transaction> findByCurrency();
+    public List<Transaction> findByCurrency(String currency);
 
     // TODO: Write a derived query method that finds transactions by BOTH status AND currency.
     //   Return type: List<Transaction>
     //   Method name hint: findBy...And...
-    public List<Transaction> findByStatusAndCurrency();
+    public List<Transaction> findByStatusAndCurrency(TransactionStatus status, String Currency);
+
+
 }

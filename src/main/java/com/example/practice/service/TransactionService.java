@@ -27,7 +27,7 @@ public interface TransactionService {
     // TODO: Declare a method that returns all transactions as a List<TransactionResponse>
     //       It should accept optional filter parameters: status and currency (both nullable)
     //   Hint: getAllTransactions(TransactionStatus status, String currency)
-    public List<TransactionResponse>getAllTransactions(org.hibernate.resource.transaction.spi.TransactionStatus status, String currency);
+    public List<TransactionResponse>getAllTransactions(TransactionStatus status, String currency);
 
     // TODO: Declare a method that finds a transaction by id (Long)
     //       and returns a TransactionResponse, or throws if not found
@@ -48,11 +48,13 @@ public interface TransactionService {
     // TODO: Declare a method that finds a transaction by referenceNumber (String)
     //       and returns a TransactionResponse, or throws if not found
     //   Hint: getByReferenceNumber(String referenceNumber)
-    public TransactionResponse getTransactionByReferenceNumber(String referenceNumber);
+    public TransactionResponse getByReferenceNumber(String referenceNumber);
 
     // TODO: Declare a method that returns a TransactionSummaryResponse
     //       with aggregate stats across all transactions
     //   Hint: getSummary()
 
     public TransactionSummaryResponse getSummary();
+
+    
 }

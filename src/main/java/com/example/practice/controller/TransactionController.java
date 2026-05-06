@@ -2,7 +2,7 @@ package com.example.practice.controller;
 
 import java.util.List;
 
-import org.hibernate.resource.transaction.spi.TransactionStatus;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -19,6 +19,7 @@ import com.example.practice.dto.CreateTransactionRequest;
 import com.example.practice.dto.TransactionResponse;
 import com.example.practice.dto.TransactionSummaryResponse;
 import com.example.practice.dto.UpdateStatusRequest;
+import com.example.practice.entity.TransactionStatus;
 import com.example.practice.service.TransactionService;
 
 import jakarta.validation.Valid;
@@ -43,7 +44,7 @@ public class TransactionController {
 
     // GET /api/transactions
     @GetMapping
-    public ResponseEntity<List<TransactionResponse>> getAllTransactions(@RequestParam(required = false) TransactionStatus status, @RequestParam(required = false) String currency) {
+    public ResponseEntity<List<TransactionResponse>> getAllTransactions(@RequestParam(required = false)  TransactionStatus status, @RequestParam(required = false) String currency) {
         return ResponseEntity.ok(transactionService.getAllTransactions(status, currency));
     }
 
@@ -63,7 +64,7 @@ public class TransactionController {
     // GET /api/transactions/reference/{referenceNumber}
     @GetMapping("/reference/{referenceNumber}")
     public ResponseEntity<TransactionResponse> getByReferenceNumber(@PathVariable String referenceNumber) {
-        return ResponseEntity.ok(transactionService.getTransactionByReferenceNumber(referenceNumber));
+        return ResponseEntity.ok(transactionService.getByReferenceNumber(referenceNumber));
     }
 
     // PUT /api/transactions/{id}/status

@@ -1,6 +1,7 @@
 package com.example.practice.dto;
 
-import org.springframework.transaction.TransactionStatus;
+
+import com.example.practice.entity.TransactionStatus;
 
 import jakarta.validation.constraints.NotNull;
 

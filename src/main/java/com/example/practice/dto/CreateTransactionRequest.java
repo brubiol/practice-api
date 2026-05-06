@@ -22,4 +22,22 @@ public class CreateTransactionRequest {
     @NotBlank(message = "currency must be included")
     private String currency;
 
+
+    public BigDecimal getAmount() {
+        return amount;
+    }
+
+    public String getCurrency() {
+        return currency;
+    }
+    
+    public String getReceiverName() {
+        return receiverName;
+    }
+    public String getSenderName() {
+        return senderName;
+    }
+    public String getReferenceNumber() {
+        return referenceNumber;
+    }
 }

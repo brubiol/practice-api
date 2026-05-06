@@ -99,8 +99,8 @@ public class Transaction {
     public String getSenderName(){
         return this.senderName;
     }
-    public void setSenderName(){
-
+    public void setSenderName(String senderName){
+        this.senderName = senderName;
     }
     //   getReceiverName / setReceiverName
     public String getReceiverName(){
@@ -134,5 +134,9 @@ public class Transaction {
     }
     public void setCreatedAt(LocalDateTime createdAt){
         this.createdAt = createdAt;
+    }
+
+    public void setStatus(TransactionStatus status2) {
+        this.status = status2;
     }
 }
